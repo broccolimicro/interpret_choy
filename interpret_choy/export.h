@@ -54,7 +54,7 @@ parse_expression::expression export_composition(const arithmetic::Choice &expr, 
 
 
 parse_choy::function::declaration export_declaration(const choy::Program &prgm, const choy::Instance &inst);
-parse_choy::type_name export_type_name(const choy::Program &prgm, choy::TypeId id);
+parse_choy::function::type_name export_type_name(const choy::Program &prgm, choy::TypeId id);
 parse_choy::function_decl export_decl(const choy::Program &prgm, const choy::Decl &decl);
 
 parse_choy::modfile export_modfile(const choy::Project &proj);

@@ -336,7 +336,7 @@ choy::Instance import_instance(choy::TypeId type, const parse_choy::variable_t<p
 bool import_declaration(vector<choy::Instance> &result, const choy::Program &prgm, int modIdx, const parse_choy::function::declaration &syntax, tokenizer *tokens) {
 	choy::TypeId type = prgm.findType(syntax.type.mod, syntax.type.name, modIdx);
 	if (not type.defined()) {
-		printf("error: type not defined '%s'\n", syntax.type.to_string().c_str());
+		printf("error: type not defined '%s'\n", syntax.type.to_string("").c_str());
 		return false;
 	}
 
@@ -418,7 +418,7 @@ choy::Decl import_decl(const choy::Program &prgm, int modIdx, const parse_choy::
 	if (syntax.ret.valid) {
 		result.ret = prgm.findType(syntax.ret.mod, syntax.ret.name, modIdx);
 		if (not result.ret.defined()) {
-			printf("error: type not defined '%s'\n", syntax.ret.to_string().c_str());
+			printf("error: type not defined '%s'\n", syntax.ret.to_string("").c_str());
 			return choy::Decl();
 		}
 	}

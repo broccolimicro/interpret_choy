@@ -158,8 +158,8 @@ parse_choy::function::declaration export_declaration(const choy::Program &prgm, 
 	return result;
 }
 
-parse_choy::type_name export_type_name(const choy::Program &prgm, choy::TypeId id) {
-	parse_choy::type_name result;
+parse_choy::function::type_name export_type_name(const choy::Program &prgm, choy::TypeId id) {
+	parse_choy::function::type_name result;
 	if (not prgm.typeValid(id)) {
 		return result;
 	}
