@@ -5,7 +5,7 @@
 
 #include <filesystem>
 
-namespace parse_choy {
+namespace parse_bok {
 
 ExpressionImporter::ExpressionImporter(ucs::Netlist symbols, int region, bool autoDefine) : symbols(symbols) {
 	this->region.push_back(region);
@@ -293,7 +293,7 @@ arithmetic::Choice import_composition(const parse_expression::expression &syntax
 }
 
 /*bool Binder::define(vector<string> typeName, string name, vector<int> size, ucs::Netlist nets) {
-	choy::TypeId type = prgm.findType(currModule, typeName);
+	bok::TypeId type = prgm.findType(currModule, typeName);
 	Instance newInst(type, name, size);
 	if (prgm.mods[currModule].terms[currTerm].symb.define(newInst)) {
 		vector<int> i;
@@ -314,7 +314,7 @@ void Binder::popScope() {
 
 
 
-std::vector<int> import_arrays(const std::vector<parse_choy::expression> &syntax, tokenizer *tokens) {
+std::vector<int> import_arrays(const std::vector<parse_bok::expression> &syntax, tokenizer *tokens) {
 	vector<int> size;
 	for (auto i = syntax.begin(); i != syntax.end(); i++) {
 		string cnst = i->to_string("");
@@ -328,13 +328,13 @@ std::vector<int> import_arrays(const std::vector<parse_choy::expression> &syntax
 	return size;
 }
 
-choy::Instance import_instance(choy::TypeId type, const parse_choy::variable_t<parse_choy::expression> &syntax, tokenizer *tokens) {
+bok::Instance import_instance(bok::TypeId type, const parse_bok::variable_t<parse_bok::expression> &syntax, tokenizer *tokens) {
 	// TODO(edward.bingham) reset behavior
-	return choy::Instance(type, syntax.name, import_arrays(syntax.size, tokens));
+	return bok::Instance(type, syntax.name, import_arrays(syntax.size, tokens));
 }
 
-bool import_declaration(vector<choy::Instance> &result, const choy::Program &prgm, int modIdx, const parse_choy::function::declaration &syntax, tokenizer *tokens) {
-	choy::TypeId type = prgm.findType(syntax.type.mod, syntax.type.name, modIdx);
+bool import_declaration(vector<bok::Instance> &result, const bok::Program &prgm, int modIdx, const parse_bok::function::declaration &syntax, tokenizer *tokens) {
+	bok::TypeId type = prgm.findType(syntax.type.mod, syntax.type.name, modIdx);
 	if (not type.defined()) {
 		printf("error: type not defined '%s'\n", syntax.type.to_string("").c_str());
 		return false;
@@ -346,9 +346,9 @@ bool import_declaration(vector<choy::Instance> &result, const choy::Program &prg
 	return true;
 }
 
-void import_type_signature(vector<choy::Typename> &result, const parse_choy::function::declaration &syntax, tokenizer *tokens) {
+void import_type_signature(vector<bok::Typename> &result, const parse_bok::function::declaration &syntax, tokenizer *tokens) {
 	for (int k = 0; k < (int)syntax.name.size(); k++) {
-		choy::Typename elem;
+		bok::Typename elem;
 		elem.mod = syntax.type.mod;
 		elem.name = syntax.type.name;
 		elem.size = import_arrays(syntax.name[k].size, tokens);
@@ -356,38 +356,38 @@ void import_type_signature(vector<choy::Typename> &result, const parse_choy::fun
 	}
 }
 
-choy::Decl import_prototype(const choy::Program &prgm, int modIdx, const parse_choy::prototype &syntax, choy::TypeId recvType, tokenizer *tokens) {
-	choy::Decl result;
+bok::Decl import_prototype(const bok::Program &prgm, int modIdx, const parse_bok::prototype &syntax, bok::TypeId recvType, tokenizer *tokens) {
+	bok::Decl result;
 	result.name = syntax.name;
 	result.recv = recvType;
 	result.ret = prgm.findType(syntax.ret.mod, syntax.ret.name, modIdx);
-	vector<choy::Typename> args;
+	vector<bok::Typename> args;
 	for (const auto &arg : syntax.args) {
 		import_declaration(result.args, prgm, modIdx, arg, tokens);
 		import_type_signature(args, arg, tokens);
 	}
-	result.argsHash = choy::getHash(args);
+	result.argsHash = bok::getHash(args);
 	result.hashed = true;
 	result.qualified = true;
 	return result;
 }
 
-void import_symbols(choy::Program &prgm, int modIdx, const parse_choy::source &syntax, tokenizer *tokens) {
+void import_symbols(bok::Program &prgm, int modIdx, const parse_bok::source &syntax, tokenizer *tokens) {
 	for (auto i = syntax.types.begin(); i != syntax.types.end(); i++) {
-		prgm.mods[modIdx].createType(choy::Type::typeOf(i->name));
+		prgm.mods[modIdx].createType(bok::Type::typeOf(i->name));
 	}
 }
 
-choy::Typename import_type_signature(const parse_choy::type_signature &syntax, tokenizer *tokens) {
-	choy::Typename result;
+bok::Typename import_type_signature(const parse_bok::type_signature &syntax, tokenizer *tokens) {
+	bok::Typename result;
 	result.mod = syntax.type.mod;
 	result.name = syntax.type.name;
 	result.size = import_arrays(syntax.size, tokens);
 	return result;
 }
 
-choy::Prototype import_signature(const parse_choy::signature &syntax, tokenizer *tokens) {
-	choy::Prototype result;
+bok::Prototype import_signature(const parse_bok::signature &syntax, tokenizer *tokens) {
+	bok::Prototype result;
 	result.mod = syntax.recv.mod;
 	result.name = syntax.name;
 	result.recv = syntax.recv.name;
@@ -401,15 +401,15 @@ choy::Prototype import_signature(const parse_choy::signature &syntax, tokenizer 
 	return result;
 }
 
-choy::Decl import_decl(const choy::Program &prgm, int modIdx, const parse_choy::function_decl &syntax, tokenizer *tokens) {
-	choy::Decl result;
+bok::Decl import_decl(const bok::Program &prgm, int modIdx, const parse_bok::function_decl &syntax, tokenizer *tokens) {
+	bok::Decl result;
 	result.name = syntax.name;
 
 	if (not syntax.recv.empty()) {
 		result.recv = prgm.findType("", syntax.recv, modIdx);
 		if (not result.recv.defined()) {
 			printf("error: type not defined '%s'\n", syntax.recv.c_str());
-			return choy::Decl();
+			return bok::Decl();
 		}
 	} else {
 		result.recv.mod = modIdx;
@@ -419,37 +419,37 @@ choy::Decl import_decl(const choy::Program &prgm, int modIdx, const parse_choy::
 		result.ret = prgm.findType(syntax.ret.mod, syntax.ret.name, modIdx);
 		if (not result.ret.defined()) {
 			printf("error: type not defined '%s'\n", syntax.ret.to_string("").c_str());
-			return choy::Decl();
+			return bok::Decl();
 		}
 	}
 
-	vector<choy::Typename> args;
+	vector<bok::Typename> args;
 	for (const auto &arg : syntax.args) {
 		import_declaration(result.args, prgm, modIdx, arg, tokens);
 		import_type_signature(args, arg, tokens);
 	}
-	result.argsHash = choy::getHash(args);
+	result.argsHash = bok::getHash(args);
 	result.qualified = true;
 	result.hashed = true;
 	return result;
 }
 
-choy::TermId import_term(const choy::Project &proj, choy::Program &prgm, choy::Module &mod, int modIdx, const parse_choy::function &syntax, tokenizer *tokens) {
-	choy::Decl decl = import_decl(prgm, modIdx, syntax.decl, tokens);
+bok::TermId import_term(const bok::Project &proj, bok::Program &prgm, bok::Module &mod, int modIdx, const parse_bok::function &syntax, tokenizer *tokens) {
+	bok::Decl decl = import_decl(prgm, modIdx, syntax.decl, tokens);
 
-	choy::TermId id = prgm.getTerm(modIdx, decl);
+	bok::TermId id = prgm.getTerm(modIdx, decl);
 
-	const choy::Dialect *dialect = proj.getDialect(syntax.lang);
+	const bok::Dialect *dialect = proj.getDialect(syntax.lang);
 	if (dialect != nullptr and dialect->load != nullptr) {
 		std::any def = dialect->load(decl.name, syntax.body.get(), tokens);
 
-		id.var = mod.terms[id.index].createVariant(choy::Variant(syntax.lang, def));
+		id.var = mod.terms[id.index].createVariant(bok::Variant(syntax.lang, def));
 		mod.terms[id.index].variants[id.var].fromSource = true;
 	}
 
 	for (auto i = syntax.impl.begin(); i != syntax.impl.end(); i++) {
-		choy::Prototype proto = import_signature(*i, tokens);
-		vector<choy::TermId> implTerm = prgm.findTerms(proto, modIdx);
+		bok::Prototype proto = import_signature(*i, tokens);
+		vector<bok::TermId> implTerm = prgm.findTerms(proto, modIdx);
 		if (implTerm.empty()) {
 			printf("error: term not defined '%s'\n", proto.to_string().c_str());
 		} else if (implTerm.size() != 1u) {
@@ -461,9 +461,9 @@ choy::TermId import_term(const choy::Project &proj, choy::Program &prgm, choy::M
 	return id;
 }
 
-std::vector<choy::TermId> import_module(const choy::Project &proj, choy::Program &prgm, int modIdx, const parse_choy::source &syntax, tokenizer *tokens) {
+std::vector<bok::TermId> import_module(const bok::Project &proj, bok::Program &prgm, int modIdx, const parse_bok::source &syntax, tokenizer *tokens) {
 	for (auto i = syntax.types.begin(); i != syntax.types.end(); i++) {
-		choy::TypeId recvType = prgm.findType("", i->name, modIdx);
+		bok::TypeId recvType = prgm.findType("", i->name, modIdx);
 		for (auto j = i->members.begin(); j != i->members.end(); j++) {
 			import_declaration(prgm.typeAt(recvType).members, prgm, modIdx, *j, tokens);
 		}
@@ -473,17 +473,17 @@ std::vector<choy::TermId> import_module(const choy::Project &proj, choy::Program
 		}
 	}
 
-	std::vector<choy::TermId> result;
+	std::vector<bok::TermId> result;
 	for (auto i = syntax.funcs.begin(); i != syntax.funcs.end(); i++) {
 		result.push_back(import_term(proj, prgm, prgm.mods[modIdx], modIdx, *i, tokens));
 	}
 	return result;
 }
 
-void import_modfile(choy::Project &proj, const parse_choy::modfile &syntax, tokenizer *tokens) {
+void import_modfile(bok::Project &proj, const parse_bok::modfile &syntax, tokenizer *tokens) {
 	for (auto i = syntax.deps.begin(); i != syntax.deps.end(); i++) {
 		for (auto j = i->path.begin(); j != i->path.end(); j++) {
-			proj.depends.push_back(choy::Depend{j->first, j->second});
+			proj.depends.push_back(bok::Depend{j->first, j->second});
 		}
 	}
 

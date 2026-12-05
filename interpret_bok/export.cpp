@@ -1,11 +1,11 @@
-#include <interpret_choy/export.h>
+#include <interpret_bok/export.h>
 
 #include <arithmetic/algorithm.h>
 #include <common/message.h>
 
 #include <parse/wrapper.h>
 
-namespace parse_choy {
+namespace parse_bok {
 
 ExpressionExporter::ExpressionExporter(ucs::ConstNetlist nets) : nets(nets) {
 }
@@ -142,12 +142,12 @@ parse_expression::expression export_composition(const arithmetic::Choice &expr, 
 }
 
 
-parse_choy::function::declaration export_declaration(const choy::Program &prgm, const choy::Instance &inst) {
-	parse_choy::function::declaration result;
+parse_bok::function::declaration export_declaration(const bok::Program &prgm, const bok::Instance &inst) {
+	parse_bok::function::declaration result;
 	result.valid = true;
 
 	result.type = export_type_name(prgm, inst.type);
-	parse_choy::function::declaration::variable var;
+	parse_bok::function::declaration::variable var;
 	var.name = inst.name;
 	for (int sz : inst.size) {
 		var.size.push_back(export_expression(arithmetic::Expression::intOf(sz), ucs::ConstNetlist()));
@@ -158,8 +158,8 @@ parse_choy::function::declaration export_declaration(const choy::Program &prgm, 
 	return result;
 }
 
-parse_choy::function::type_name export_type_name(const choy::Program &prgm, choy::TypeId id) {
-	parse_choy::function::type_name result;
+parse_bok::function::type_name export_type_name(const bok::Program &prgm, bok::TypeId id) {
+	parse_bok::function::type_name result;
 	if (not prgm.typeValid(id)) {
 		return result;
 	}
@@ -169,8 +169,8 @@ parse_choy::function::type_name export_type_name(const choy::Program &prgm, choy
 	return result;
 }
 
-parse_choy::function_decl export_decl(const choy::Program &prgm, const choy::Decl &decl) {
-	parse_choy::function_decl result;
+parse_bok::function_decl export_decl(const bok::Program &prgm, const bok::Decl &decl) {
+	parse_bok::function_decl result;
 	result.valid = true;
 
 	result.name = decl.name;
@@ -187,10 +187,10 @@ parse_choy::function_decl export_decl(const choy::Program &prgm, const choy::Dec
 	return result;
 }
 
-parse_choy::modfile export_modfile(const choy::Project &proj) {
-	parse_choy::modfile result;
+parse_bok::modfile export_modfile(const bok::Project &proj) {
+	parse_bok::modfile result;
 	result.valid = true;
-	parse_choy::require dep;
+	parse_bok::require dep;
 	dep.valid = true;
 
 	for (auto i = proj.depends.begin(); i != proj.depends.end(); i++) {
@@ -198,13 +198,13 @@ parse_choy::modfile export_modfile(const choy::Project &proj) {
 	}
 	result.deps.push_back(dep);
 
-	parse_choy::attribute modAttr;
+	parse_bok::attribute modAttr;
 	modAttr.valid = true;
 	modAttr.name = "module";
 	modAttr.value = "\"" + proj.modName + "\"";
 	result.attrs.push_back(modAttr);
 
-	parse_choy::attribute techAttr;
+	parse_bok::attribute techAttr;
 	techAttr.valid = true;
 	techAttr.name = "tech";
 	techAttr.value = "\"" + proj.tech.name + "\"";

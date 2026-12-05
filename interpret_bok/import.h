@@ -1,10 +1,10 @@
 #pragma once
 
 #include <parse/tokenizer.h>
-#include <parse_choy/source.h>
-#include <parse_choy/expression.h>
-#include <parse_choy/prototype.h>
-#include <parse_choy/modfile.h>
+#include <parse_bok/source.h>
+#include <parse_bok/expression.h>
+#include <parse_bok/prototype.h>
+#include <parse_bok/modfile.h>
 
 #include <parse_expression/expression.h>
 #include <parse_expression/assignment.h>
@@ -16,13 +16,13 @@
 #include <arithmetic/expression.h>
 #include <arithmetic/action.h>
 #include <arithmetic/state.h>
-#include <choy/program.h>
-#include <choy/project.h>
+#include <bok/program.h>
+#include <bok/project.h>
 
 using std::vector;
 using std::string;
 
-namespace parse_choy {
+namespace parse_bok {
 
 struct ExpressionImporter : parse_expression::Importer<arithmetic::Expression> {
 	ucs::Netlist symbols;
@@ -69,15 +69,15 @@ void pushScope();
 void popScope();*/
 
 // Loading the program
-bool import_declaration(vector<choy::Instance> &result, const choy::Program &prgm, int modIdx, const parse_choy::function::declaration &syntax, tokenizer *tokens);
-void import_type_signature(vector<choy::Typename> &result, const parse_choy::function::declaration &syntax, tokenizer *tokens);
-choy::Decl import_prototype(const choy::Program &prgm, int modIdx, const parse_choy::prototype &syntax, choy::TypeId recvType, tokenizer *tokens);
-void import_symbols(choy::Program &prgm, int modIdx, const parse_choy::source &syntax, tokenizer *tokens);
-choy::Typename import_type_signature(const parse_choy::type_signature &syntax, tokenizer *tokens);
-choy::Prototype import_signature(const parse_choy::signature &syntax, tokenizer *tokens);
-choy::Decl import_decl(const choy::Program &prgm, int modIdx, const parse_choy::function_decl &syntax, tokenizer *tokens);
-choy::TermId import_term(const choy::Project &proj, choy::Program &prgm, choy::Module &mod, int modIdx, const parse_choy::function &syntax, tokenizer *tokens);
-std::vector<choy::TermId> import_module(const choy::Project &proj, choy::Program &prgm, int modIdx, const parse_choy::source &syntax, tokenizer *tokens);
-void import_modfile(choy::Project &proj, const parse_choy::modfile &syntax, tokenizer *tokens);
+bool import_declaration(vector<bok::Instance> &result, const bok::Program &prgm, int modIdx, const parse_bok::function::declaration &syntax, tokenizer *tokens);
+void import_type_signature(vector<bok::Typename> &result, const parse_bok::function::declaration &syntax, tokenizer *tokens);
+bok::Decl import_prototype(const bok::Program &prgm, int modIdx, const parse_bok::prototype &syntax, bok::TypeId recvType, tokenizer *tokens);
+void import_symbols(bok::Program &prgm, int modIdx, const parse_bok::source &syntax, tokenizer *tokens);
+bok::Typename import_type_signature(const parse_bok::type_signature &syntax, tokenizer *tokens);
+bok::Prototype import_signature(const parse_bok::signature &syntax, tokenizer *tokens);
+bok::Decl import_decl(const bok::Program &prgm, int modIdx, const parse_bok::function_decl &syntax, tokenizer *tokens);
+bok::TermId import_term(const bok::Project &proj, bok::Program &prgm, bok::Module &mod, int modIdx, const parse_bok::function &syntax, tokenizer *tokens);
+std::vector<bok::TermId> import_module(const bok::Project &proj, bok::Program &prgm, int modIdx, const parse_bok::source &syntax, tokenizer *tokens);
+void import_modfile(bok::Project &proj, const parse_bok::modfile &syntax, tokenizer *tokens);
 
 }

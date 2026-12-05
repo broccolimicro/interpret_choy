@@ -3,14 +3,14 @@
 #include <common/standard.h>
 #include <common/net.h>
 
-#include <parse_choy/expression.h>
-#include <parse_choy/modfile.h>
-#include <parse_choy/type_name.h>
-#include <parse_choy/function_decl.h>
-#include <parse_choy/function.h>
+#include <parse_bok/expression.h>
+#include <parse_bok/modfile.h>
+#include <parse_bok/type_name.h>
+#include <parse_bok/function_decl.h>
+#include <parse_bok/function.h>
 
-#include <choy/project.h>
-#include <choy/program.h>
+#include <bok/project.h>
+#include <bok/program.h>
 
 #include <arithmetic/expression.h>
 #include <arithmetic/state.h>
@@ -18,7 +18,7 @@
 
 #include <interpret_arithmetic/export.h>
 
-namespace parse_choy {
+namespace parse_bok {
 
 string export_value(const arithmetic::Value &v);
 
@@ -53,10 +53,10 @@ parse_expression::expression export_composition(const arithmetic::Choice &expr, 
 
 
 
-parse_choy::function::declaration export_declaration(const choy::Program &prgm, const choy::Instance &inst);
-parse_choy::function::type_name export_type_name(const choy::Program &prgm, choy::TypeId id);
-parse_choy::function_decl export_decl(const choy::Program &prgm, const choy::Decl &decl);
+parse_bok::function::declaration export_declaration(const bok::Program &prgm, const bok::Instance &inst);
+parse_bok::function::type_name export_type_name(const bok::Program &prgm, bok::TypeId id);
+parse_bok::function_decl export_decl(const bok::Program &prgm, const bok::Decl &decl);
 
-parse_choy::modfile export_modfile(const choy::Project &proj);
+parse_bok::modfile export_modfile(const bok::Project &proj);
 
 }

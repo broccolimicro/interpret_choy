@@ -1,6 +1,6 @@
-# interpret_choy
+# interpret_bok
 
-A library for loading the parse tree in parse_choy into the structures found in the choy library
+A library for loading the parse tree in parse_bok into the structures found in the bok library
 
 ## License
 

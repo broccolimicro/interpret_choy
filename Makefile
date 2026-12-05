@@ -1,6 +1,6 @@
-NAME          = interpret_choy
-DEPEND        = choy arithmetic boolean interpret_arithmetic parse_choy parse_expression parse common
-TEST_DEPEND   = choy arithmetic boolean interpret_arithmetic parse_choy parse_expression parse common
+NAME          = interpret_bok
+DEPEND        = bok arithmetic boolean interpret_arithmetic parse_bok parse_expression parse common
+TEST_DEPEND   = bok arithmetic boolean interpret_arithmetic parse_bok parse_expression parse common
 
 COVERAGE ?= 0
 
