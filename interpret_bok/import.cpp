@@ -441,7 +441,7 @@ bok::TermId import_term(const bok::Project &proj, bok::Program &prgm, bok::Modul
 
 	const bok::Dialect *dialect = proj.getDialect(syntax.lang);
 	if (dialect != nullptr and dialect->load != nullptr) {
-		std::any def = dialect->load(decl.name, syntax.body.get(), tokens);
+		std::any def = dialect->load(decl, syntax.body.get(), tokens);
 
 		id.var = mod.terms[id.index].createVariant(bok::Variant(syntax.lang, def));
 		mod.terms[id.index].variants[id.var].fromSource = true;
